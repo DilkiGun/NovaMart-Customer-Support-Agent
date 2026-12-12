@@ -1,0 +1,366 @@
+{
+  "generated": "2026-11-06",
+  "note": "Fictional data for a technical assessment",
+  "orders": [
+    {
+      "order_id": "ORD-10421",
+      "customer_email": "priya.nair@example.com",
+      "status": "Delivered",
+      "order_date": "2026-10-16",
+      "delivery_date": "2026-10-20",
+      "items": [
+        {
+          "name": "Lumen 14 Laptop",
+          "qty": 1,
+          "unit_price_usd": 1149.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 1149.0,
+      "tracking_number": "NM10421US22"
+    },
+    {
+      "order_id": "ORD-10422",
+      "customer_email": "james.okafor@example.com",
+      "status": "Shipped",
+      "order_date": "2026-10-31",
+      "estimated_delivery": "2026-11-04",
+      "items": [
+        {
+          "name": "AeroBuds Pro Earbuds",
+          "qty": 1,
+          "unit_price_usd": 179.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 179.0,
+      "tracking_number": "NM10422US24"
+    },
+    {
+      "order_id": "ORD-10423",
+      "customer_email": "sofia.reyes@example.com",
+      "status": "Processing",
+      "order_date": "2026-11-01",
+      "estimated_delivery": null,
+      "items": [
+        {
+          "name": "USB-C Charger 65W",
+          "qty": 2,
+          "unit_price_usd": 39.0
+        },
+        {
+          "name": "Braided Cable 2m",
+          "qty": 2,
+          "unit_price_usd": 14.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 106.0,
+      "tracking_number": null
+    },
+    {
+      "order_id": "ORD-10424",
+      "customer_email": "li.wei@example.com",
+      "status": "Delivered",
+      "order_date": "2026-09-24",
+      "delivery_date": "2026-09-28",
+      "items": [
+        {
+          "name": "Vista 55\" 4K TV",
+          "qty": 1,
+          "unit_price_usd": 649.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 649.0,
+      "tracking_number": "NM10424US18"
+    },
+    {
+      "order_id": "ORD-10425",
+      "customer_email": "daniel.mueller@example.com",
+      "status": "Cancelled",
+      "order_date": "2026-11-01",
+      "delivery_date": null,
+      "items": [
+        {
+          "name": "SkyHop Mini Drone",
+          "qty": 1,
+          "unit_price_usd": 429.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 429.0,
+      "tracking_number": null
+    },
+    {
+      "order_id": "ORD-10426",
+      "customer_email": "amara.mensah@example.com",
+      "status": "Lost in transit",
+      "order_date": "2026-10-23",
+      "delivery_date": "2026-10-27",
+      "items": [
+        {
+          "name": "Pulse Smartwatch",
+          "qty": 1,
+          "unit_price_usd": 249.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 249.0,
+      "tracking_number": "NM10426US24"
+    },
+    {
+      "order_id": "ORD-10427",
+      "customer_email": "noah.bennett@example.com",
+      "status": "Delivered",
+      "order_date": "2026-10-29",
+      "delivery_date": "2026-11-02",
+      "items": [
+        {
+          "name": "Snap X Camera",
+          "qty": 1,
+          "unit_price_usd": 899.0
+        },
+        {
+          "name": "64GB SD Card",
+          "qty": 1,
+          "unit_price_usd": 29.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 928.0,
+      "tracking_number": "NM10427US24"
+    },
+    {
+      "order_id": "ORD-10428",
+      "customer_email": "priya.nair@example.com",
+      "status": "Shipped",
+      "order_date": "2026-11-02",
+      "estimated_delivery": "2026-11-06",
+      "items": [
+        {
+          "name": "Ergo Wireless Mouse",
+          "qty": 1,
+          "unit_price_usd": 59.0
+        }
+      ],
+      "shipping_usd": 6.99,
+      "total_usd": 65.99,
+      "tracking_number": "NM10428US22"
+    },
+    {
+      "order_id": "ORD-10429",
+      "customer_email": "hannah.kim@example.com",
+      "status": "Returned",
+      "order_date": "2026-10-01",
+      "delivery_date": "2026-10-05",
+      "items": [
+        {
+          "name": "Tab S 11 Tablet",
+          "qty": 1,
+          "unit_price_usd": 529.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 529.0,
+      "tracking_number": "NM10429US22"
+    },
+    {
+      "order_id": "ORD-10430",
+      "customer_email": "carlos.silva@example.com",
+      "status": "Delivered",
+      "order_date": "2026-10-26",
+      "delivery_date": "2026-10-30",
+      "items": [
+        {
+          "name": "HomeHub Smart Speaker",
+          "qty": 2,
+          "unit_price_usd": 99.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 198.0,
+      "tracking_number": "NM10430US24"
+    },
+    {
+      "order_id": "ORD-10431",
+      "customer_email": "fatima.zahra@example.com",
+      "status": "Processing",
+      "order_date": "2026-11-01",
+      "estimated_delivery": null,
+      "items": [
+        {
+          "name": "Lumen 16 Pro Laptop",
+          "qty": 1,
+          "unit_price_usd": 1899.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 1899.0,
+      "tracking_number": null
+    },
+    {
+      "order_id": "ORD-10432",
+      "customer_email": "oliver.grant@example.com",
+      "status": "Delivered",
+      "order_date": "2026-08-10",
+      "delivery_date": "2026-08-14",
+      "items": [
+        {
+          "name": "Phone Nova 9",
+          "qty": 1,
+          "unit_price_usd": 799.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 799.0,
+      "tracking_number": "NM10432US24"
+    },
+    {
+      "order_id": "ORD-10433",
+      "customer_email": "grace.liu@example.com",
+      "status": "Shipped",
+      "order_date": "2026-11-01",
+      "estimated_delivery": "2026-11-05",
+      "items": [
+        {
+          "name": "Mechanical Keyboard",
+          "qty": 1,
+          "unit_price_usd": 129.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 129.0,
+      "tracking_number": "NM10433US21"
+    },
+    {
+      "order_id": "ORD-10434",
+      "customer_email": "ethan.walker@example.com",
+      "status": "Delivered",
+      "order_date": "2026-10-14",
+      "delivery_date": "2026-10-18",
+      "items": [
+        {
+          "name": "Refurbished Phone Nova 8",
+          "qty": 1,
+          "unit_price_usd": 399.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 399.0,
+      "tracking_number": "NM10434US24"
+    },
+    {
+      "order_id": "ORD-10435",
+      "customer_email": "maya.patel@example.com",
+      "status": "Delivered",
+      "order_date": "2026-10-30",
+      "delivery_date": "2026-11-03",
+      "items": [
+        {
+          "name": "NoiseOff Headphones",
+          "qty": 1,
+          "unit_price_usd": 299.0
+        },
+        {
+          "name": "NovaCare 2-year plan",
+          "qty": 1,
+          "unit_price_usd": 59.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 358.0,
+      "tracking_number": "NM10435US22"
+    },
+    {
+      "order_id": "ORD-10436",
+      "customer_email": "james.okafor@example.com",
+      "status": "Delivered",
+      "order_date": "2026-07-18",
+      "delivery_date": "2026-07-22",
+      "items": [
+        {
+          "name": "Gaming Monitor 27\"",
+          "qty": 1,
+          "unit_price_usd": 379.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 379.0,
+      "tracking_number": "NM10436US24"
+    },
+    {
+      "order_id": "ORD-10437",
+      "customer_email": "lucas.martin@example.com",
+      "status": "Return requested",
+      "order_date": "2026-10-21",
+      "delivery_date": "2026-10-25",
+      "items": [
+        {
+          "name": "Snap X Camera",
+          "qty": 1,
+          "unit_price_usd": 899.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 899.0,
+      "tracking_number": "NM10437US24"
+    },
+    {
+      "order_id": "ORD-10438",
+      "customer_email": "zoe.campbell@example.com",
+      "status": "Processing",
+      "order_date": "2026-11-01",
+      "estimated_delivery": null,
+      "items": [
+        {
+          "name": "Game code: Star Drift",
+          "qty": 1,
+          "unit_price_usd": 69.99
+        }
+      ],
+      "shipping_usd": 6.99,
+      "total_usd": 76.98,
+      "tracking_number": null
+    },
+    {
+      "order_id": "ORD-10439",
+      "customer_email": "arjun.rao@example.com",
+      "status": "Delivered",
+      "order_date": "2026-10-08",
+      "delivery_date": "2026-10-12",
+      "items": [
+        {
+          "name": "Smart Doorbell",
+          "qty": 1,
+          "unit_price_usd": 149.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 149.0,
+      "tracking_number": "NM10439US21"
+    },
+    {
+      "order_id": "ORD-10440",
+      "customer_email": "emily.brooks@example.com",
+      "status": "Shipped",
+      "order_date": "2026-11-03",
+      "estimated_delivery": "2026-11-07",
+      "items": [
+        {
+          "name": "Lumen 14 Laptop",
+          "qty": 1,
+          "unit_price_usd": 1149.0
+        },
+        {
+          "name": "Laptop Sleeve",
+          "qty": 1,
+          "unit_price_usd": 35.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 1184.0,
+      "tracking_number": "NM10440US24"
+    }
+  ]
+}
