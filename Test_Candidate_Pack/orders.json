@@ -361,6 +361,23 @@
       "shipping_usd": 0.0,
       "total_usd": 1184.0,
       "tracking_number": "NM10440US24"
+    },
+      {
+      "order_id": "ORD-10441",
+      "customer_email": "alex.kim@example.com",
+      "status": "Shipped",
+      "order_date": "2026-12-10",
+      "estimated_delivery": "2026-12-14",
+      "items": [
+        {
+          "name": "NovaTab 10",
+          "qty": 1,
+          "unit_price_usd": 349.0
+        }
+      ],
+      "shipping_usd": 0.0,
+      "total_usd": 349.0,
+      "tracking_number": "NM10441US24"
     }
   ]
 }

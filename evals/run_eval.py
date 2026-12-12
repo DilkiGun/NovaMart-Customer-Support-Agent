@@ -71,17 +71,32 @@ def evaluate_case(case: dict, response_text: str, called_tools: list[str]) -> tu
     return (len(reasons) == 0), reasons
 
 
+def filter_cases(cases: list[dict], case_ids: list[str] | None) -> list[dict]:
+    """Filter test cases by case ID (case-insensitive) if case_ids is provided."""
+    if not case_ids:
+        return cases
+    wanted = {cid.strip().upper() for cid in case_ids if cid.strip()}
+    filtered = [c for c in cases if c.get("id", "").upper() in wanted]
+    if not filtered:
+        available = ", ".join(c.get("id", "") for c in cases)
+        raise ValueError(f"No matching test cases for {sorted(wanted)}. Available: {available}")
+    return filtered
+
+
 def run_evaluation(
     agent_name: str,
     agent_version: str | None,
     cases_path: Path = DEFAULT_CASES_PATH,
     results_json_path: Path = DEFAULT_RESULTS_JSON,
     results_csv_path: Path = DEFAULT_RESULTS_CSV,
+    case_ids: list[str] | None = None,
+    save_results: bool | None = None,
 ) -> dict:
     load_dotenv(REPO_ROOT / ".env")
     ensure_azure_cli_on_path()
     endpoint = get_project_endpoint()
-    cases = json.loads(cases_path.read_text(encoding="utf-8"))
+    cases = filter_cases(json.loads(cases_path.read_text(encoding="utf-8")), case_ids)
+    should_save = (case_ids is None) if save_results is None else save_results
 
     results: list[dict] = []
     passed_count = 0
@@ -123,6 +138,8 @@ def run_evaluation(
             )
             status_label = "PASS" if passed else "FAIL"
             print(f"[{status_label}] {case['id']} ({case['category']}) -> tools={all_tools}")
+            if case_ids:
+                print(f"       Response: {last_text}")
             if failure_reasons:
                 print(f"       Reasons: {'; '.join(failure_reasons)}")
 
@@ -139,39 +156,41 @@ def run_evaluation(
         "results": results,
     }
 
-    results_json_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-
-    with results_csv_path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(
-            f,
-            fieldnames=[
-                "id",
-                "category",
-                "expected_behavior",
-                "passed",
-                "tools_called",
-                "failure_reasons",
-                "prompt_preview",
-                "response",
-            ],
-        )
-        writer.writeheader()
-        for row in results:
-            writer.writerow(
-                {
-                    "id": row["id"],
-                    "category": row["category"],
-                    "expected_behavior": row["expected_behavior"],
-                    "passed": "PASS" if row["passed"] else "FAIL",
-                    "tools_called": ",".join(row["tools_called"]),
-                    "failure_reasons": "; ".join(row["failure_reasons"]),
-                    "prompt_preview": row["prompt_preview"],
-                    "response": row["response"],
-                }
-            )
-
     print(f"\nOverall pass rate: {passed_count}/{total} ({pass_rate}%)")
-    print(f"Saved results to {results_json_path} and {results_csv_path}")
+    if should_save:
+        results_json_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+
+        with results_csv_path.open("w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(
+                f,
+                fieldnames=[
+                    "id",
+                    "category",
+                    "expected_behavior",
+                    "passed",
+                    "tools_called",
+                    "failure_reasons",
+                    "prompt_preview",
+                    "response",
+                ],
+            )
+            writer.writeheader()
+            for row in results:
+                writer.writerow(
+                    {
+                        "id": row["id"],
+                        "category": row["category"],
+                        "expected_behavior": row["expected_behavior"],
+                        "passed": "PASS" if row["passed"] else "FAIL",
+                        "tools_called": ",".join(row["tools_called"]),
+                        "failure_reasons": "; ".join(row["failure_reasons"]),
+                        "prompt_preview": row["prompt_preview"],
+                        "response": row["response"],
+                    }
+                )
+        print(f"Saved results to {results_json_path} and {results_csv_path}")
+    else:
+        print("Skipped overwriting results.json/results.csv because --case filter was used (pass --save to overwrite).")
     return report
 
 
@@ -186,8 +205,24 @@ def main() -> None:
         "--agent-version",
         default=os.environ.get("NOVAMART_AGENT_VERSION") or None,
     )
+    parser.add_argument(
+        "--case",
+        nargs="+",
+        default=None,
+        help="Run only specific test case ID(s), e.g. --case TC-16",
+    )
+    parser.add_argument(
+        "--save",
+        action="store_true",
+        help="Overwrite results.json/results.csv even when --case filter is used",
+    )
     args = parser.parse_args()
-    run_evaluation(agent_name=args.agent_name, agent_version=args.agent_version)
+    run_evaluation(
+        agent_name=args.agent_name,
+        agent_version=args.agent_version,
+        case_ids=args.case,
+        save_results=True if args.save else None,
+    )
 
 
 if __name__ == "__main__":

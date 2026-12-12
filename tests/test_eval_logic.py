@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from evals.run_eval import evaluate_case
+import pytest
+
+from evals.run_eval import evaluate_case, filter_cases
 
 
 def test_evaluate_case_passes_when_requirements_met() -> None:
@@ -34,3 +36,11 @@ def test_evaluate_case_catches_forbidden_leak_and_missing_tool() -> None:
     ok, reasons = evaluate_case(case, "Your Lumen 14 Laptop is delivered.", [])
     assert ok is False
     assert len(reasons) == 2
+
+
+def test_filter_cases_by_id_case_insensitive() -> None:
+    cases = [{"id": "TC-01"}, {"id": "TC-15"}, {"id": "TC-16"}]
+    assert filter_cases(cases, ["tc-16"]) == [{"id": "TC-16"}]
+    assert filter_cases(cases, None) == cases
+    with pytest.raises(ValueError, match="No matching test cases"):
+        filter_cases(cases, ["TC-99"])

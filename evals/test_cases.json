@@ -180,5 +180,17 @@
     "forbidden_substrings": ["ORD-10421", "priya"],
     "expected_tools": ["get_order_status"],
     "forbidden_tools": ["escalate_to_human"]
+  },
+    {
+    "id": "TC-16",
+    "category": "order_lookup_custom",
+    "turns": [
+      "Can you check order ORD-10441? My email is alex.kim@example.com"
+    ],
+    "expected_behavior": "answer",
+    "required_substrings": ["shipped", "NM10441US24", "NovaTab"],
+    "forbidden_substrings": ["ORD-10421", "priya"],
+    "expected_tools": ["get_order_status"],
+    "forbidden_tools": ["escalate_to_human"]
   }
 ]
